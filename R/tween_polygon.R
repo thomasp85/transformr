@@ -202,7 +202,7 @@ align_holes <- function(from, to) {
     } else {
       n_points <- max(nrow(from), nrow(to))
       if (nrow(from) < n_points) from <- add_points(from, n_points - nrow(from))
-      if (nrow(to) < n_points) main_to <- add_points(to, n_points - nrow(to))
+      if (nrow(to) < n_points) to <- add_points(to, n_points - nrow(to))
       offset <- rotate(to$x, to$y, from$x, from$y)
       to_end <- seq_len(nrow(to)) < offset
       to <- vec_rbind(to[!to_end, , drop = FALSE],
